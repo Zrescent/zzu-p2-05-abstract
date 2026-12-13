@@ -1,0 +1,39 @@
+{
+  "name": "graphical-abstract layout presets",
+  "note": "canvas sizes in SVG user units (px). Physical size = px / dpi unless overridden by canvas.physical. At 300 dpi one px = 1/300 in = 0.24 pt, so 26px = 6.2pt and 30px = 7.2pt. Keep body >= 28px and annotation/legend/scalebar >= 26px so the page stays >= 6pt at the listed physical width (validate_abstract.py enforces 6pt min, 7pt recommended).",
+  "presets": {
+    "wide_banner": {
+      "width": 1800, "height": 1200, "dpi": 300,
+      "physical": {"width_in": 6.0, "height_in": 4.0},
+      "layout": "row",
+      "title_size": 36, "panel_label_size": 30, "body_size": 28,
+      "annotation_size": 26, "legend_size": 26, "scalebar_size": 26,
+      "min_font_pt": 7.0,
+      "use": "journal one-column or funding-page graphical abstract, 4 panels in a row"
+    },
+    "square": {
+      "width": 1600, "height": 1600, "dpi": 300,
+      "physical": {"width_in": 5.0, "height_in": 5.0},
+      "layout": "grid",
+      "title_size": 34, "panel_label_size": 28, "body_size": 27,
+      "annotation_size": 27, "legend_size": 27, "scalebar_size": 27,
+      "min_font_pt": 6.5,
+      "use": "square social/graphical abstract, 2x2 grid reading order"
+    },
+    "portrait": {
+      "width": 1200, "height": 1800, "dpi": 300,
+      "physical": {"width_in": 4.0, "height_in": 6.0},
+      "layout": "row",
+      "title_size": 32, "panel_label_size": 26, "body_size": 26,
+      "annotation_size": 25, "legend_size": 25, "scalebar_size": 25,
+      "min_font_pt": 6.0,
+      "use": "portrait poster/cover figure; prefer grid layout, 1 column"
+    }
+  },
+  "reading_order_defaults": ["question", "method", "result", "conclusion"],
+  "reading_order_notes": [
+    "Number panels 1..n in the reading order the reader should follow; the renderer draws a numbered badge on each panel.",
+    "For a causal chain, lay out entities left-to-right or top-to-bottom; do not reverse the arrow direction to save space.",
+    "The single evidence-backed result to highlight is placed in the third position (result) unless the source demands otherwise."
+  ]
+}

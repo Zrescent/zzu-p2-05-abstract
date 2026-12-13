@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "_example": "SYNTHETIC EXAMPLE ONLY - 不是正式案例结果，仅演示 spec 结构与渲染接口",
+  "meta": {
+    "title": "X 蛋白通过抑制 Z 通路提升模型细胞存活（示例）",
+    "description": "Synthetic example graphical abstract for interface demonstration.",
+    "reading_order": ["question", "method", "result", "conclusion"],
+    "layout": "row",
+    "requires_scalebar": false,
+    "min_font_pt": 7.0
+  },
+  "canvas": {
+    "width": 1600, "height": 1200, "dpi": 300,
+    "physical": {"width_in": 5.33, "height_in": 4.0},
+    "background": "#ffffff",
+    "font_family": "DejaVu Sans, Arial, 'Noto Sans CJK SC', sans-serif"
+  },
+  "highlight": {"claim_id": "c3", "label": "核心结果（有证据）", "color": "#C1272D"},
+  "panels": [
+    {"id": "question", "label": "Question", "title": "研究问题", "x": 50, "y": 130, "w": 345, "h": 990, "kind": "schematic", "badge": 1, "fill": "#ffffff", "stroke": "#888888"},
+    {"id": "method", "label": "Method", "title": "方法/机制", "x": 435, "y": 130, "w": 345, "h": 990, "kind": "flow", "badge": 2, "fill": "#ffffff", "stroke": "#888888"},
+    {"id": "result", "label": "Result", "title": "核心结果", "x": 820, "y": 130, "w": 345, "h": 990, "kind": "data", "badge": 3, "fill": "#ffffff", "stroke": "#888888"},
+    {"id": "conclusion", "label": "Conclusion", "title": "结论", "x": 1205, "y": 130, "w": 345, "h": 990, "kind": "schematic", "badge": 4, "fill": "#ffffff", "stroke": "#888888"}
+  ],
+  "elements": [
+    {"id": "node_x", "type": "node", "layer": "entities", "x": 110, "y": 360, "w": 220, "h": 90,
+     "text": "X 蛋白", "fill": "#DCE6F1", "stroke": "#2471A3", "stroke_width": 2,
+     "claim_ids": ["c1"], "source": {"ref": "figure03", "location": "3A"},
+     "evidence_status": "schematic", "role": "question", "font_size": 26},
+    {"id": "q_text", "type": "text", "layer": "labels", "x": 110, "y": 280, "text": "表达升高 → 是否影响存活?",
+     "claim_ids": ["c1"], "evidence_status": "schematic", "role": "annotation", "font_size": 26},
+
+    {"id": "node_z", "type": "node", "layer": "entities", "x": 480, "y": 360, "w": 240, "h": 90,
+     "text": "Z 通路", "fill": "#F5CBA7", "stroke": "#D55E00", "stroke_width": 2,
+     "claim_ids": ["c2"], "source": {"ref": "figure03", "location": "3B"},
+     "evidence_status": "schematic", "role": "method", "font_size": 26},
+    {"id": "node_s", "type": "node", "layer": "entities", "x": 480, "y": 620, "w": 240, "h": 90,
+     "text": "细胞存活", "fill": "#D5F5E3", "stroke": "#009E73", "stroke_width": 2,
+     "claim_ids": ["c3"], "source": {"ref": "figure03", "location": "3A"},
+     "evidence_status": "schematic", "role": "method", "font_size": 26},
+
+    {"id": "bar_control", "type": "rect", "layer": "data", "x": 840, "y": 857, "w": 60, "h": 93,
+     "fill": "#999999", "stroke": "#333333", "stroke_width": 1.5,
+     "claim_ids": ["c3"], "source": {"ref": "table2", "location": "row 2 col 2"},
+     "group": "control", "value": 18.6, "unit": "%", "encoding": "length",
+     "evidence_status": "data", "role": "result"},
+    {"id": "bar_treat", "type": "rect", "layer": "data", "x": 940, "y": 724, "w": 60, "h": 226,
+     "fill": "#0072B2", "stroke": "#333333", "stroke_width": 1.5,
+     "claim_ids": ["c3"], "source": {"ref": "table2", "location": "row 3 col 2"},
+     "group": "treated", "value": 45.2, "unit": "%", "encoding": "length",
+     "evidence_status": "data", "role": "result"},
+    {"id": "lab_control", "type": "text", "layer": "labels", "x": 850, "y": 845, "text": "18.6%",
+     "claim_ids": ["c3"], "group": "control", "evidence_status": "data",
+     "role": "label", "font_size": 26, "text_anchor": "middle"},
+    {"id": "lab_treat", "type": "text", "layer": "labels", "x": 950, "y": 712, "text": "45.2%",
+     "claim_ids": ["c3"], "group": "treated", "evidence_status": "data",
+     "role": "label", "font_size": 26, "text_anchor": "middle"},
+    {"id": "axis_label", "type": "text", "layer": "labels", "x": 1010, "y": 960, "text": "存活率 (%)",
+     "claim_ids": ["c3"], "evidence_status": "data", "role": "label", "font_size": 26},
+
+    {"id": "concl_text", "type": "text", "layer": "labels", "x": 1230, "y": 320, "text": "X 蛋白抑制 Z 通路，",
+     "claim_ids": ["c4"], "evidence_status": "schematic", "role": "conclusion", "font_size": 26},
+    {"id": "concl_text2", "type": "text", "layer": "labels", "x": 1230, "y": 356, "text": "从而提升细胞存活率",
+     "claim_ids": ["c4"], "evidence_status": "schematic", "role": "conclusion", "font_size": 26}
+  ],
+  "relations": [
+    {"id": "r1", "from": "node_x", "to": "node_z", "type": "inhibition", "label": "抑制",
+     "claim_ids": ["c2"], "source": {"ref": "figure03", "location": "3B"},
+     "evidence_status": "schematic", "stroke": "#D55E00", "stroke_width": 2.4},
+    {"id": "r2", "from": "node_z", "to": "node_s", "type": "inhibition", "label": "抑制",
+     "claim_ids": ["c2"], "source": {"ref": "figure03", "location": "3B"},
+     "evidence_status": "schematic", "stroke": "#D55E00", "stroke_width": 2.4}
+  ],
+  "legend": [
+    {"group": "control", "label": "对照组", "color": "#999999", "symbol": "rect", "unit": "%", "n": 8,
+     "source": {"ref": "table2", "location": "row 2"}},
+    {"group": "treated", "label": "处理组", "color": "#0072B2", "symbol": "rect", "unit": "%", "n": 8,
+     "source": {"ref": "table2", "location": "row 3"}}
+  ],
+  "legend_layout": {"x": 70, "y": 1140, "step": 30},
+  "scalebar": null
+}

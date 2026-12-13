@@ -1,0 +1,28 @@
+{
+  "name": "graphical-abstract colorblind-safe palette (Okabe-Ito base)",
+  "source": "Okabe & Ito 2008 colorblind-safe set; adapted with explicit grayscale checks",
+  "categorical": [
+    {"key": "blue",    "hex": "#0072B2", "grayscale_l": 0.42, "use": "default group A"},
+    {"key": "orange",  "hex": "#E69F00", "grayscale_l": 0.65, "use": "group B"},
+    {"key": "green",   "hex": "#009E73", "grayscale_l": 0.56, "use": "group C / up"},
+    {"key": "red",     "hex": "#D55E00", "grayscale_l": 0.47, "use": "group D / down"},
+    {"key": "purple",  "hex": "#CC79A7", "grayscale_l": 0.55, "use": "group E"},
+    {"key": "yellow",  "hex": "#F0E442", "grayscale_l": 0.88, "use": "avoid as fill; borders only"},
+    {"key": "gray",    "hex": "#999999", "grayscale_l": 0.60, "use": "control / baseline"},
+    {"key": "black",   "hex": "#000000", "grayscale_l": 0.00, "use": "text / outlines"}
+  ],
+  "semantic": {
+    "activation_up": "#C0392B",
+    "inhibition_down": "#2471A3",
+    "highlight_core_result": "#C1272D",
+    "data": "#2E4053",
+    "schematic": "#8E9AA6",
+    "missing_evidence": "#B0B0B0"
+  },
+  "rules": [
+    "Do not encode a single continuous variable with both red and green if red-green colorblind readers matter; pair red with blue instead.",
+    "Every filled area must also be distinguishable when printed in grayscale (check grayscale_l spread across categories).",
+    "Yellow is reserved for thin borders/highlights, never for a data fill.",
+    "Schematic elements use desaturated grays; data-backed elements use saturated categorical colors."
+  ]
+}
